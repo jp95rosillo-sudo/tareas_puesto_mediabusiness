@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traspaso — Right Angle Media · Junio 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--y:#F5C518;--yd:#D4A800;--b:#111111;--w:#FFFFFF;--g1:#F7F7F5;--g2:#EBEBEB;--g3:#AAAAAA;--g4:#555555;--r:10px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--b);color:var(--w);min-height:100vh;overflow-x:hidden;}
+.hdr{background:var(--b);border-bottom:1px solid #222;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:58px;position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-box{width:34px;height:34px;background:var(--y);border-radius:5px;display:flex;align-items:center;justify-content:center;}
+.logo-box svg{width:20px;height:20px;}
+.logo-name{font-family:'Syne',sans-serif;font-weight:800;font-size:14px;letter-spacing:.5px;}
+.logo-name span{color:var(--y);}
+.hdr-right{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--g3);}
+.hdr-badge{background:#1C1C1C;border:1px solid #333;padding:4px 10px;border-radius:20px;font-family:'DM Mono',monospace;font-size:11px;}
+.tabs{display:flex;gap:0;padding:0 28px;background:var(--b);border-bottom:1px solid #222;overflow-x:auto;}
+.tab{padding:14px 20px;font-size:13px;font-weight:500;color:var(--g3);cursor:pointer;border:none;background:transparent;border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:7px;transition:color .15s;}
+.tab .dot{width:7px;height:7px;border-radius:50%;background:#333;transition:background .15s;flex-shrink:0;}
+.tab.on{color:var(--y);border-bottom-color:var(--y);}
+.tab.on .dot{background:var(--y);}
+.tab:hover:not(.on){color:var(--w);}
+.content{padding:28px;max-width:1400px;margin:0 auto;}
+.sec{display:none;}.sec.on{display:block;}
+.sec-title{font-family:'DM Sans',sans-serif;font-weight:500;font-size:16px;margin-bottom:6px;letter-spacing:.2px;}
+.sec-title span{color:var(--y);}
+.sec-sub{font-size:13px;color:var(--g3);margin-bottom:24px;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px;}
+.stat{background:#161616;border:1px solid #252525;border-radius:var(--r);padding:16px 18px;}
+.sv{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;}
+.sl{font-size:11px;color:var(--g3);margin-top:4px;text-transform:uppercase;letter-spacing:.8px;}
+
+/* BAR */
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.fr{display:flex;gap:5px;flex-wrap:wrap;}
+.fb{font-size:11px;padding:5px 12px;border-radius:20px;border:1px solid #2A2A2A;background:#161616;color:var(--g3);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .12s;}
+.fb.on{background:var(--y);color:var(--b);border-color:var(--y);font-weight:600;}
+.fb:hover:not(.on){border-color:#444;color:var(--w);}
+.ab{font-size:12px;padding:7px 16px;border-radius:8px;border:none;background:var(--y);color:var(--b);cursor:pointer;margin-left:auto;font-family:'DM Sans',sans-serif;font-weight:600;display:flex;align-items:center;gap:5px;}
+.ab:hover{background:var(--yd);}
+
+/* CARDS */
+.card{background:#141414;border:1px solid #222;border-radius:var(--r);padding:16px 18px;margin-bottom:10px;transition:border-color .15s;position:relative;}
+.card:hover{border-color:#333;}
+.ch{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.ct{flex:1;}
+.ct input{font-size:14px;font-weight:500;color:var(--w);background:transparent;border:none;outline:none;width:100%;font-family:'DM Sans',sans-serif;}
+.ct input:focus{border-bottom:1px solid var(--y);}
+.cm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.mr{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--g3);}
+.mr svg{width:13px;height:13px;flex-shrink:0;}
+.mr select,.mr input[type=date]{font-size:12px;color:var(--g3);background:transparent;border:none;outline:none;font-family:'DM Sans',sans-serif;cursor:pointer;}
+.bdg{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;}
+.balta{background:#3B1515;color:#F87171;}
+.bmedia{background:#2D1F00;color:#FBBF24;}
+.bbaja{background:#0F2D1A;color:#4ADE80;}
+.bpend{background:#1E1E1E;color:#9CA3AF;}
+.bprog{background:#1A2A0F;color:#86EFAC;}
+.blisto{background:#0A1F2D;color:#60A5FA;}
+.bblok{background:#2D0F0F;color:#F87171;}
+.bcli{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600;font-family:'DM Sans',sans-serif;}
+.db{position:absolute;top:12px;right:14px;background:none;border:none;cursor:pointer;color:#444;font-size:18px;line-height:1;opacity:0;transition:opacity .15s;}
+.card:hover .db{opacity:1;}
+.db:hover{color:#F87171;}
+.guide-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--y);background:#1A1600;border:1px solid #2A2200;padding:3px 10px;border-radius:20px;cursor:pointer;font-family:'DM Mono',monospace;margin-top:8px;}
+.guide-pill:hover{background:#2A2200;}
+
+.nr{display:flex;align-items:flex-start;gap:7px;font-size:12px;margin-top:10px;padding-top:10px;border-top:1px solid #1E1E1E;}
+.nr svg{width:13px;height:13px;color:#444;flex-shrink:0;margin-top:2px;}
+.nr textarea{font-size:12px;color:var(--g4);background:transparent;border:none;outline:none;flex:1;resize:none;font-family:'DM Sans',sans-serif;line-height:1.5;}
+.nr textarea::placeholder{color:#333;}
+.nr textarea:focus{color:var(--g3);}
+.empty{text-align:center;padding:3rem;color:#333;font-size:13px;}
+
+/* GANTT */
+.gantt-wrap{overflow-x:auto;margin-bottom:20px;}
+.gantt-table{min-width:1000px;width:100%;border-collapse:collapse;}
+.gantt-table th{font-size:10px;font-weight:600;text-align:center;padding:5px 2px;color:var(--g3);background:#111;border:1px solid #1E1E1E;font-family:'DM Mono',monospace;}
+.gantt-table th.hd-info{text-align:left;padding:8px 12px;font-size:11px;}
+.gantt-table td{border:1px solid #1A1A1A;padding:0;vertical-align:middle;}
+.gantt-table td.td-info{padding:8px 12px;background:#141414;}
+.tn-g{font-size:11px;font-weight:500;color:var(--w);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;}
+.tc-g{font-size:9px;margin-top:2px;}
+.freq-g{font-size:9px;color:var(--g4);font-family:'DM Mono',monospace;margin-top:2px;}
+.g-cell{width:26px;height:34px;background:#111;}
+.g-cell.wknd{background:#0D0D0D;}
+.g-cell.active{background:var(--y);}
+.g-cell.active.wknd{background:var(--yd);}
+.row-s{background:#141414;}
+.row-s:nth-child(even){background:#111;}
+.g-num{font-size:9px;font-family:'DM Mono',monospace;}
+.g-dn{font-size:9px;font-family:'DM Mono',monospace;color:#444;}
+.g-dn.wk{color:#2A2A2A;}
+.gantt-legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:24px;font-size:11px;color:var(--g3);}
+.gl-item{display:flex;align-items:center;gap:6px;}
+.gl-dot{width:14px;height:10px;border-radius:2px;}
+
+/* GUIDES */
+.guides-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:28px;}
+.guide-card{background:#141414;border:1px solid #222;border-radius:var(--r);padding:20px;cursor:pointer;transition:all .2s;}
+.guide-card:hover{border-color:var(--y);transform:translateY(-2px);}
+.gc-icon{width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:20px;}
+.gc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:6px;}
+.gc-desc{font-size:12px;color:var(--g3);line-height:1.5;}
+.gc-steps{font-size:11px;color:var(--g4);margin-top:8px;font-family:'DM Mono',monospace;}
+.gc-tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;background:#1E1E1E;color:var(--g3);margin-top:10px;font-family:'DM Mono',monospace;}
+
+/* CREDENTIALS */
+.cred-search{width:100%;font-size:13px;padding:10px 14px;border-radius:8px;border:1px solid #2A2A2A;background:#161616;color:var(--w);font-family:'DM Sans',sans-serif;margin-bottom:18px;}
+.cred-search:focus{outline:none;border-color:var(--y);}
+.cred-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;}
+.cred-card{background:#141414;border:1px solid #222;border-radius:var(--r);padding:16px;transition:border-color .15s;}
+.cred-card:hover{border-color:#333;}
+.cred-name{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--y);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.cred-name .star{color:var(--y);font-size:12px;}
+.cred-name .nostar{color:#333;font-size:12px;}
+.cred-row{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;}
+.cred-label{font-size:10px;color:#444;text-transform:uppercase;letter-spacing:.5px;font-family:'DM Mono',monospace;}
+.cred-val{font-family:'DM Mono',monospace;font-size:12px;color:var(--g3);background:#1A1A1A;padding:5px 8px;border-radius:5px;word-break:break-all;display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.copy-btn{background:none;border:none;cursor:pointer;color:#444;font-size:11px;flex-shrink:0;font-family:'DM Mono',monospace;padding:0;}
+.copy-btn:hover{color:var(--y);}
+.cred-notes{font-size:11px;color:#444;margin-top:8px;line-height:1.5;border-top:1px solid #1E1E1E;padding-top:8px;font-family:'DM Mono',monospace;}
+.cred-hidden{font-family:'DM Mono',monospace;font-size:12px;color:#333;letter-spacing:2px;}
+.reveal-btn{background:none;border:none;cursor:pointer;color:#444;font-size:10px;font-family:'DM Mono',monospace;padding:0;flex-shrink:0;}
+.reveal-btn:hover{color:var(--y);}
+
+/* GUIDE MODAL */
+.guide-modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto;}
+.guide-modal.on{display:flex;}
+.gm-box{background:#141414;border:1px solid #2A2A2A;border-radius:16px;max-width:720px;width:100%;overflow:hidden;}
+.gm-head{background:var(--y);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;}
+.gm-head h2{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:var(--b);}
+.gm-close{background:none;border:none;cursor:pointer;font-size:22px;color:var(--b);line-height:1;}
+.gm-body{padding:24px;max-height:72vh;overflow-y:auto;}
+.gm-body h3{font-family:'Syne',sans-serif;font-weight:700;font-size:12px;color:var(--y);text-transform:uppercase;letter-spacing:.8px;margin:20px 0 10px;border-bottom:1px solid #1E1E1E;padding-bottom:6px;}
+.gm-body h3:first-child{margin-top:0;}
+.gm-body p{font-size:13px;color:var(--g3);line-height:1.7;margin-bottom:10px;}
+.gm-body ul{padding-left:18px;margin-bottom:12px;}
+.gm-body li{font-size:13px;color:var(--g3);line-height:1.7;margin-bottom:4px;}
+.step-box{background:#1A1A1A;border-left:3px solid var(--y);padding:10px 14px;border-radius:0 6px 6px 0;margin-bottom:10px;}
+.step-box .sn{font-family:'DM Mono',monospace;font-size:10px;color:var(--y);margin-bottom:4px;text-transform:uppercase;}
+.step-box p{font-size:13px;color:var(--w);margin:0;}
+.warn-box{background:#1A1000;border:1px solid #3A2A00;padding:10px 14px;border-radius:6px;margin-bottom:10px;font-size:12px;color:#FBBF24;}
+.info-box{background:#0A1A2A;border:1px solid #1A3A5A;padding:10px 14px;border-radius:6px;margin-bottom:10px;font-size:12px;color:#60A5FA;}
+.map-table{width:100%;border-collapse:collapse;margin-bottom:14px;}
+.map-table th{font-size:11px;background:#1E1E1E;padding:8px 12px;text-align:left;color:var(--g3);border:1px solid #2A2A2A;font-family:'DM Mono',monospace;}
+.map-table td{font-size:12px;padding:7px 12px;border:1px solid #1E1E1E;color:var(--g3);}
+.map-table tr:nth-child(even) td{background:#111;}
+.funnel-stage{background:#1A1A1A;border-radius:6px;padding:10px 14px;margin-bottom:6px;}
+.fs-name{font-size:12px;font-weight:600;color:var(--w);margin-bottom:2px;}
+.fs-how{font-size:11px;color:var(--g3);font-family:'DM Mono',monospace;}
+.ci-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #1A1A1A;}
+.ci-item:last-child{border-bottom:none;}
+.ci-chk{width:18px;height:18px;border-radius:4px;border:1.5px solid #333;flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.ci-chk.chk{background:var(--y);border-color:var(--y);}
+.ci-chk.chk::after{content:'✓';font-size:11px;color:var(--b);font-weight:700;}
+.ci-txt{font-size:12px;color:var(--g3);line-height:1.5;}
+
+/* ADD MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:150;display:none;align-items:center;justify-content:center;padding:20px;}
+.overlay.on{display:flex;}
+.modal{background:#161616;border:1px solid #2A2A2A;border-radius:14px;padding:24px;width:480px;max-width:100%;max-height:90vh;overflow-y:auto;}
+.modal h3{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:18px;color:var(--y);}
+.fd{margin-bottom:12px;}
+.fd label{font-size:11px;color:var(--g3);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;font-family:'DM Mono',monospace;}
+.fd input,.fd select,.fd textarea{width:100%;font-size:13px;padding:9px 12px;border-radius:8px;border:1px solid #2A2A2A;background:#111;color:var(--w);font-family:'DM Sans',sans-serif;}
+.fd input:focus,.fd select:focus,.fd textarea:focus{outline:none;border-color:var(--y);}
+.fd textarea{resize:none;height:60px;line-height:1.5;}
+.ma{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;}
+.bcn{font-size:13px;padding:8px 16px;border-radius:8px;border:1px solid #2A2A2A;background:transparent;color:var(--g3);cursor:pointer;font-family:'DM Sans',sans-serif;}
+.bsv{font-size:13px;padding:8px 18px;border-radius:8px;border:none;background:var(--y);color:var(--b);cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;}
+.copied{color:var(--y) !important;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:#111;}
+::-webkit-scrollbar-thumb{background:#333;border-radius:3px;}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="logo">
+    <div class="logo-box"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="logo-name">Right Angle <span>Media</span></div>
+  </div>
+  <div class="hdr-right">
+    <span class="hdr-badge">BI · Junio 2026</span>
+    <span class="hdr-badge" id="hdr-date"></span>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab on"  onclick="sw('t')"><span class="dot"></span>Tareas</button>
+  <button class="tab"     onclick="sw('g')"><span class="dot"></span>Gantt junio 2026</button>
+  <button class="tab"     onclick="sw('gu')"><span class="dot"></span>Guías de proceso</button>
+  <button class="tab"     onclick="sw('cr')"><span class="dot"></span>Credenciales</button>
+</div>
+
+<div class="content">
+  <div id="st"  class="sec on"></div>
+  <div id="sg"  class="sec"></div>
+  <div id="sgu" class="sec"></div>
+  <div id="scr" class="sec"></div>
+</div>
+
+<div class="overlay" id="ov"><div class="modal" id="modal-box"></div></div>
+<div class="guide-modal" id="gm"><div class="gm-box" id="gm-box"></div></div>
+
+<script>
+var at='t', tf='todas', nid=100;
+var OW=['Por definir','John Guevara','Juan Burbano','Santiago Tito','Andres Ruiz'];
+var PR=['alta','media','baja'];
+var ST=['Pendiente','En progreso','Listo','Bloqueado'];
+var CLI=['Maresa','Crisfe','UIDE','BGR','Celerity','Diners Club','Centros Comerciales','Analítica'];
+var PROC=['Reportería','Dashboards','Tracking','Extracción datos','Gestión cliente','Analisis','Facturación','FanPagekarma','Conectar formularios TikTok a HubSpot'];
+var FREQ=['puntual','diario','lunes','martes','miércoles','jueves','viernes','quincenal','mensual','a demanda'];
+
+var CLI_C={
+  'Maresa':              {bg:'#2A1F00',tc:'#FBBF24'},
+  'Crisfe':              {bg:'#1A0A00',tc:'#FB923C'},
+  'UIDE':                {bg:'#0A0A1A',tc:'#818CF8'},
+  'BGR':                 {bg:'#0A1A0A',tc:'#4ADE80'},
+  'Celerity':            {bg:'#1A0A0A',tc:'#F87171'},
+  'Diners Club':         {bg:'#0A1A1A',tc:'#22D3EE'},
+  'Centros Comerciales': {bg:'#1A0A1A',tc:'#E879F9'},
+  'Analítica':           {bg:'#1A1A0A',tc:'#A3E635'},
+};
+
+// freq: puntual/diario/semanal/quincenal/mensual/a demanda
+// para diario: todos los días laborables
+// para semanal: lunes de cada semana de junio 2026 (1,8,15,22,29)
+var tasks=[
+  {id:1, n:'Reporte semanal funnel y stoppers FCA',             cli:'Maresa',   proc:'Reportería',    st:'Pendiente',pr:'alta', freq:'lunes',     d_i:'',d_f:'',nt:'Entrega cada lunes antes de las 12pm',                                                         guide:''},
+  {id:2, n:'Reporte semanal funnel y stoppers Mazda',           cli:'Maresa',   proc:'Reportería',    st:'Pendiente',pr:'alta', freq:'lunes',     d_i:'',d_f:'',nt:'Entrega cada lunes antes de las 4pm',                                                          guide:''},
+  {id:3, n:'Reporte semanal funnel de conversión Chery',        cli:'Maresa',   proc:'Reportería',    st:'Pendiente',pr:'alta', freq:'a demanda', d_i:'2026-06-03',d_f:'2026-06-04',nt:'Entregar cuando lo soliciten',                                                                 guide:''},
+  {id:4, n:'Reporte semanal funnel de conversión DongFeng',     cli:'Maresa',   proc:'Reportería',    st:'Pendiente',pr:'alta', freq:'viernes',   d_i:'',d_f:'',nt:'Entrega cada viernes antes de las 10am',                                                       guide:''},
+  {id:5, n:'Reporte semanal de ventas',                         cli:'Maresa',   proc:'Reportería',    st:'Pendiente',pr:'alta', freq:'viernes',   d_i:'',d_f:'',nt:'Entregar cada viernes antes de las 9:30am',                                                    guide:''},
+  {id:6, n:'Actualización dashboards Stellantis',               cli:'Maresa',   proc:'Dashboards',    st:'Pendiente',pr:'alta', freq:'mensual',   d_i:'2026-06-08',d_f:'2026-06-08',nt:'Fecha máxima de carga de KPIs al 8 de cada mes',                                               guide:''},
+  {id:7, n:'Actualización archivo sheet Stellantis',            cli:'Maresa',   proc:'Reportería',    st:'Pendiente',pr:'media',freq:'mensual',   d_i:'2026-06-10',d_f:'2026-06-10',nt:'Fecha máxima de carga de KPIs en dashboards al 10 de cada mes',                                guide:''},
+  {id:8, n:'Actualizar dashboards Maresa',                      cli:'Maresa',   proc:'Dashboards',    st:'Pendiente',pr:'alta', freq:'diario',    d_i:'2026-06-01',d_f:'2026-06-30',nt:'Actualización diaria. Dashboard Maresa Center actualizar cada jueves antes de las 10am',       guide:''},
+  {id:9, n:'Análisis bases True Media',                         cli:'Maresa',   proc:'Analisis',      st:'Pendiente',pr:'alta', freq:'quincenal', d_i:'2026-06-03',d_f:'2026-06-05',nt:'Seguir la guía de análisis True Media. Cruce de leads Meta + HubSpot por etapa del funnel.',   guide:'truemedia'},
+  {id:10,n:'Conectar formularios TikTok a CRM',                 cli:'Maresa',   proc:'Conectar formularios TikTok a HubSpot',st:'Pendiente',pr:'media',freq:'a demanda',d_i:'',d_f:'',nt:'Cada vez que lo soliciten. Revisar guía de conexión. Solo conectar formularios del mes actual.',guide:'tiktok'},
+  {id:11,n:'Crear tags Google Ads y Meta en GTM',               cli:'Crisfe',   proc:'Tracking',      st:'Pendiente',pr:'alta', freq:'puntual',   d_i:'2026-06-01',d_f:'2026-06-03',nt:'Solicitar a Ana Muñoz accesos para configurar píxeles al GTM de Crisfe',                       guide:''},
+  {id:12,n:'Actualizar SL PPT 360',                             cli:'UIDE',     proc:'Reportería',    st:'Pendiente',pr:'media',freq:'mensual',   d_i:'2026-06-01',d_f:'2026-06-04',nt:'Social listening Youscan UIDE marzo, abril y mayo 2026',                                        guide:''},
+  {id:13,n:'Actualización dashboard UIDE campañas search',      cli:'UIDE',     proc:'Dashboards',    st:'Pendiente',pr:'alta', freq:'puntual',   d_i:'2026-06-01',d_f:'2026-06-08',nt:'Automatizar el dashboard y crear las queries en Supermetrics',                                 guide:''},
+  {id:14,n:'Automatización reportes dashboard de medios',       cli:'BGR',      proc:'Reportería',    st:'Pendiente',pr:'alta', freq:'puntual',   d_i:'2026-06-01',d_f:'2026-06-08',nt:'Adaptar el dashboard creado de BGR con la reportería',                                         guide:''},
+  {id:15,n:'Dashboard de piezas Centros Comerciales',           cli:'Centros Comerciales',proc:'Dashboards',st:'Pendiente',pr:'media',freq:'puntual',d_i:'2026-06-01',d_f:'2026-06-10',nt:'Crear dashboard de piezas Meta con KPIs principales. Comunicarse con Duban Buitrago.',      guide:''},
+  {id:16,n:'Actualizar dashboard Social Media Diners',          cli:'Diners Club',proc:'Dashboards',  st:'Pendiente',pr:'alta', freq:'diario',    d_i:'2026-06-01',d_f:'2026-06-30',nt:'Actualizar diariamente. Actualizar queries en Power Query: fb_insights, instagram y tiktok (en minúsculas)',guide:''},
+  {id:17,n:'Actualizar comandos a mes caído FanPageKarma',      cli:'Diners Club',proc:'FanPagekarma',st:'Pendiente',pr:'media',freq:'mensual',   d_i:'2026-06-01',d_f:'2026-06-01',nt:'Actualizar vista Seguidores Diners, Discover y Titanium a último mes. Copiar URL pública y actualizarla en los tableros.',guide:''},
+  {id:18,n:'Facturación Diners Power BI',                       cli:'Analítica', proc:'Facturación',  st:'Pendiente',pr:'baja', freq:'mensual',   d_i:'2026-06-13',d_f:'2026-06-13',nt:'Facturar en el gestor de RAM con Pablo Salgado la facturación de Power BI que paga Diners',   guide:''},
+  {id:19,n:'Renovar tokens Nano',                               cli:'Analítica', proc:'Extracción datos',st:'Pendiente',pr:'media',freq:'a demanda',d_i:'',d_f:'',nt:'Expiran tentivamente en agosto. Coordinar con David Cuaical o Henry Yaguama de IT. Solicitar nuevo mail con licencia Pro Power BI.',guide:''},
+  {id:20,n:'Descargas bases CRM Maresa HubSpot',                cli:'Maresa',   proc:'Extracción datos',st:'Pendiente',pr:'alta',freq:'viernes',  d_i:'',d_f:'',nt:'Descargar bases por etapa del funnel y por marca cada viernes. Seguir instructivo de descarga.',             guide:'crm'},
+];
+
+// Credenciales
+var CREDS=[
+  {name:'Analitica RAM Corp', fav:true,  user:'analiticaram@rangle.ec',   pass:'aHSNZtUf9#u26y',               notes:''},
+  {name:'API Maresa',         fav:false, user:'',                          pass:'pat-na1-af75412e-518b-4a3a-916f-22a9e51100d5', notes:'Token de API HubSpot Maresa'},
+  {name:'AppsFlyer',          fav:false, user:'soportebi@rangle.ec',      pass:'Rangle#2021',                  notes:''},
+  {name:'Bdd Airflow',        fav:false, user:'13.68.225.184',            pass:'hQp4v+oYjyMLWen|3bpg',         notes:''},
+  {name:'Blobstorage / Máquina Virtual', fav:true, user:'13.68.225.184 SmartyWin19SQL1\\admintics', pass:'tF2Ruz!W9Y@r^1#xk*2*Au$F^l9%h5', notes:'Máquina de producción'},
+  {name:'Business Google Maresa', fav:false, user:'maresacenterc@gmail.com', pass:'Ecuador2011',              notes:''},
+  {name:'Cifrado Diners',     fav:false, user:'RAMPROJECT2',              pass:'Bh&2VdRt8fWuBchR&^$CR',        notes:''},
+  {name:'Twitter Analítica RAM', fav:false, user:'@AnaliticaRam',         pass:'Ppmsftp2021@',                 notes:''},
+  {name:'Dags Airflow (prod)',fav:false, user:'adminsmarty',              pass:'2m4rtysosi',                   notes:'Prod: http://20.121.33.168/ · Dev: http://20.25.89.3:8080/'},
+  {name:'DINERS SFTP',        fav:true,  user:'analytic2',                pass:'*Qt!SAQ|oxu49c57?{',           notes:'IP: 200.115.33.7 · PUERTO 1610 · Cambiar contraseña cada mes'},
+  {name:'FanpageKarma',       fav:false, user:'gabriel.torres@rangle.ec', pass:'Rangle.2024',                  notes:''},
+  {name:'HubSpot Analítica RAM', fav:false, user:'analitica.ram@gmail.com', pass:'7#vroZT5Qb#3',             notes:''},
+  {name:'Infomedia Dashboards',fav:false, user:'soportebi@rangle.ec',    pass:'e2pmtozt',                     notes:''},
+  {name:'InvitadoBI',         fav:false, user:'invitadobi@rangle.ec',    pass:'tAblerosRam.2023',             notes:''},
+  {name:'Licencia 3 Tableros BI', fav:false, user:'tableros_bi1@qph.com.ec', pass:'K"Kv"7;fX6se3.32',       notes:''},
+  {name:'Linux 90D (Dev)',    fav:false, user:'admin_qph',               pass:'qP#Ecu092O2I@',                notes:'IP Dev: 40.88.139.23 · IP Prod: 40.87.41.199'},
+  {name:'Maresa SFTP',        fav:false, user:'mviveros',                pass:'CorpMaresa*.2024',             notes:'IP: 200.32.68.135 · Puerto 22 · MARESA CENTER'},
+  {name:'Meltwater',          fav:false, user:'soportebi@rangle.ec',    pass:'Dnf#R23vnZPU',                 notes:''},
+  {name:'Meta Analítica RAM', fav:false, user:'analitica.ram@gmail.com', pass:'gLJj#493-2157',               notes:''},
+  {name:'SFTP Smarty',        fav:false, user:'smarty',                  pass:'PhZGsKS7ZDCx76k6',            notes:'IP: 108.166.27.63 · Puerto: 34521'},
+  {name:'VPN FortiClient',    fav:false, user:'',                        pass:'RaM.2021.Qp#38',              notes:''},
+  {name:'PowerBI CME',        fav:false, user:'invitado.bi@qph-analytics.com', pass:'jmq3sITIIZzEjBbUD36R',notes:'https://app.powerbi.com/sharedwithme'},
+  {name:'Azure / Airflow PBI',fav:false, user:'admin.tics.ram@qph-analytics.com', pass:'ALJGCv%mTjZGYQDAZr2O*^lew%RkJw', notes:'SQL IP: 20.97.62.90 · User: admintics'},
+  {name:'Airflow SFTP Linux', fav:false, user:'airflow',                 pass:'S70JiVSqCZFkEkhbiCMno',       notes:'IP: 172.16.36.89'},
+  {name:'DINERS SFTP (ram5)', fav:false, user:'ram5',                   pass:'Ecuador.1025',                 notes:'IP: 200.115.33.7 · Puerto 22'},
+  {name:'Soportebi Airflow PBI', fav:false, user:'soportebi.ram@qph-analytics.com', pass:'Vx0EFMJd9jzlCcMV6PWcCvmyJqbCb6', notes:'Airflow y tableros Power BI'},
+  {name:'Clave recuperación Meta', fav:false, user:'120102',             pass:'',                             notes:'Llave de acceso Meta recuperación'},
+  {name:'Social PPM Google',  fav:false, user:'social.media.ppm@gmail.com', pass:'/*ppm2021*/JPJ-goG',       notes:''},
+  {name:'SSH / Python',       fav:false, user:'admintics',               pass:'Mc2O%CHdLl[VGPJrWbzR',       notes:'Dev: 20.25.89.3 · Prod: 20.121.33.168'},
+];
+
+// ── UTILS ──
+function sv(id){var e=document.getElementById(id);return e?e.value:'';}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function upd(id,f,v){var it=tasks.find(function(x){return x.id===id;});if(it)it[f]=v;}
+function cyc(id,f,opts){var it=tasks.find(function(x){return x.id===id;});if(!it)return;var i=opts.indexOf(it[f]);it[f]=opts[(i+1)%opts.length];render();}
+function delT(id){if(confirm('¿Eliminar esta tarea?')){tasks=tasks.filter(function(x){return x.id!==id;});render();}}
+function stBdg(s){return {Pendiente:'bpend','En progreso':'bprog',Listo:'blisto',Bloqueado:'bblok'}[s]||'bpend';}
+function prBdg(p){return {alta:'balta',media:'bmedia',baja:'bbaja'}[p]||'bmedia';}
+function cliSty(c){var cl=CLI_C[c]||{bg:'#1A1A1A',tc:'#AAAAAA'};return 'background:'+cl.bg+';color:'+cl.tc+';';}
+var ico={
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  usr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
+  not:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="14 3 14 9 20 9"/></svg>',
+  bk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>',
+  rf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>'
+};
+
+function sw(t){
+  at=t;
+  document.querySelectorAll('.tab').forEach(function(el,i){el.classList.toggle('on',['t','g','gu','cr'][i]===t);});
+  ['t','g','gu','cr'].forEach(function(s){document.getElementById('s'+s).classList.toggle('on',s===t);});
+  render();
+}
+
+// ── JUNIO 2026 DAY LOGIC ──
+// dow: 0=dom,1=lun,2=mar,3=mie,4=jue,5=vie,6=sab
+var DOW_MAP = {lunes:1, martes:2, 'miércoles':3, jueves:4, viernes:5};
+function isActive(t, d){
+  var dt  = new Date(2026,5,d);
+  var dow = dt.getDay();
+  var wkd = dow>=1 && dow<=5;
+  if(t.freq==='diario')    return wkd;
+  if(DOW_MAP[t.freq]!==undefined) return dow===DOW_MAP[t.freq];
+  if(t.freq==='quincenal') return d===1||d===15;
+  if(t.freq==='mensual'){
+    if(t.d_i && t.d_f){var ini=new Date(t.d_i),fin=new Date(t.d_f);return dt>=ini&&dt<=fin;}
+    return false;
+  }
+  // puntual / a demanda: use d_i–d_f range
+  if(t.d_i && t.d_f){
+    var ini2=new Date(t.d_i),fin2=new Date(t.d_f);
+    return dt>=ini2&&dt<=fin2;
+  }
+  return false;
+}
+
+function render(){
+  if(at==='t') rT();
+  else if(at==='g') rG();
+  else if(at==='gu') rGu();
+  else rCr();
+}
+
+// ── TASKS ──
+function rT(){
+  var el=document.getElementById('st');
+  var list=tf==='todas'?tasks:tasks.filter(function(t){return t.cli===tf;});
+  var tot=tasks.length, pend=tasks.filter(function(t){return t.st==='Pendiente';}).length;
+  var cc={};tasks.forEach(function(t){cc[t.cli]=(cc[t.cli]||0)+1;});
+  var top=Object.entries(cc).sort(function(a,b){return b[1]-a[1];})[0];
+  var h='<div class="sec-title">Tareas <span>pendientes</span></div>'
+    +'<div class="sec-sub">Junio 2026 · Edita cualquier campo · Clic en badges para cambiar estado o prioridad</div>'
+    +'<div class="stats">'
+    +'<div class="stat"><div class="sv" style="color:var(--y)">'+tot+'</div><div class="sl">Total tareas</div></div>'
+    +'<div class="stat"><div class="sv" style="color:#9CA3AF">'+pend+'</div><div class="sl">Pendientes</div></div>'
+    +(top?'<div class="stat"><div class="sv" style="color:var(--y);font-size:16px">'+top[0]+'</div><div class="sl">Más tareas ('+top[1]+')</div></div>':'')
+    +'</div>'
+    +'<div class="bar"><div class="fr">'
+    +'<button class="fb'+(tf==='todas'?' on':'')+'" onclick="tf=\'todas\';render()">Todas</button>'
+    +CLI.map(function(c){var cnt=tasks.filter(function(t){return t.cli===c;}).length;return cnt?'<button class="fb'+(tf===c?' on':'')+'" onclick="tf=\''+c+'\';render()">'+c+' <span style="opacity:.6">('+cnt+')</span></button>':'';}).join('')
+    +'</div><button class="ab" onclick="showAdd()">+ Nueva tarea</button></div>';
+
+  if(!list.length){h+='<div class="empty">No hay tareas para este cliente</div>';}
+  list.forEach(function(t){
+    var so=OW.map(function(o){return '<option'+(t.o===o?' selected':'')+'>'+o+'</option>';}).join('');
+    var fo=FREQ.map(function(f){return '<option'+(t.freq===f?' selected':'')+'>'+f+'</option>';}).join('');
+    var guiPill = t.guide
+      ? '<button class="guide-pill" onclick="openGuide(\''+t.guide+'\')">'+ico.bk+' Ver guía</button>'
+      : '';
+    h+='<div class="card"><button class="db" onclick="delT('+t.id+')" title="Eliminar">×</button>'
+      +'<div class="ch"><div class="ct"><input value="'+esc(t.n)+'" oninput="upd('+t.id+',\'n\',this.value)" /></div></div>'
+      +'<div class="cm">'
+      +'<span class="bcli" style="'+cliSty(t.cli)+'">'+t.cli+'</span>'
+      +'<span class="bdg '+prBdg(t.pr)+'" onclick="cyc('+t.id+',\'pr\',PR)">'+t.pr+'</span>'
+      +'<span class="bdg '+stBdg(t.st)+'" onclick="cyc('+t.id+',\'st\',ST)">'+t.st+'</span>'
+      +'<div class="mr">'+ico.rf+'<select onchange="upd('+t.id+',\'freq\',this.value)">'+fo+'</select></div>'
+      +'<div class="mr">'+ico.usr+'<select onchange="upd('+t.id+',\'o\',this.value)">'+so+'</select></div>'
+      +'<div class="mr">'+ico.cal+'<input type="date" value="'+(t.d_i||'')+'" onchange="upd('+t.id+',\'d_i\',this.value)" /></div>'
+      +'<div class="mr"><span style="color:#333">→</span><input type="date" value="'+(t.d_f||'')+'" onchange="upd('+t.id+',\'d_f\',this.value)" /></div>'
+      +'</div>'
+      +'<div>'+guiPill+'</div>'
+      +'<div class="nr">'+ico.not+'<textarea rows="2" oninput="upd('+t.id+',\'nt\',this.value)">'+esc(t.nt||'')+'</textarea></div>'
+      +'</div>';
+  });
+  el.innerHTML=h;
+}
+
+// ── GANTT ──
+function rG(){
+  var el=document.getElementById('sg');
+  var DAYS=30;
+  var DN=['L','M','M','J','V','S','D'];
+  var h='<div class="sec-title">Gantt <span>Junio 2026</span></div>'
+    +'<div class="sec-sub">Barras amarillas = días activos según periodicidad. Lunes/Viernes/Diario/Mensual/Puntual.</div>'
+    +'<div class="gantt-legend">'
+    +'<div class="gl-item"><div class="gl-dot" style="background:#F5C518"></div>Tarea activa (día laboral)</div>'
+    +'<div class="gl-item"><div class="gl-dot" style="background:#D4A800"></div>Tarea activa (fin de semana)</div>'
+    +'<div class="gl-item"><div class="gl-dot" style="background:#111;border:1px solid #222"></div>Sin tarea</div>'
+    +'<div class="gl-item"><div class="gl-dot" style="background:#0D0D0D;border:1px solid #1A1A1A"></div>Fin de semana libre</div>'
+    +'</div>'
+    +'<div class="gantt-wrap"><table class="gantt-table"><thead><tr>'
+    +'<th class="hd-info" style="min-width:220px">Tarea / Cliente</th>';
+  for(var d=1;d<=DAYS;d++){
+    var dt=new Date(2026,5,d), wk=dt.getDay()===0||dt.getDay()===6;
+    h+='<th class="g-num'+(wk?' wknd':'')+'">'+d+'<br><span class="g-dn'+(wk?' wk':'')+'">'+DN[(dt.getDay()+6)%7]+'</span></th>';
+  }
+  h+='</tr></thead><tbody>';
+  tasks.forEach(function(t){
+    h+='<tr class="row-s"><td class="td-info">'
+      +'<div class="tn-g">'+esc(t.n)+'</div>'
+      +'<div class="tc-g"><span class="bcli" style="'+cliSty(t.cli)+'font-size:9px;padding:2px 6px;">'+t.cli+'</span></div>'
+      +'<div class="freq-g">'+t.freq+'</div></td>';
+    for(var d=1;d<=DAYS;d++){
+      var dt2=new Date(2026,5,d), wk=dt2.getDay()===0||dt2.getDay()===6;
+      var act=isActive(t,d);
+      h+='<td><div class="g-cell'+(wk?' wknd':'')+(act?' active':'')+'"></div></td>';
+    }
+    h+='</tr>';
+  });
+  h+='</tbody></table></div>';
+  el.innerHTML=h;
+}
+
+// ── GUIDES ──
+var GUIDES={
+  tiktok:{title:'Conexión TikTok Business → HubSpot CRM',icon:'🔗',color:'#1A0A1A',desc:'Guía para conectar formularios de leads de TikTok Business con HubSpot CRM y asegurar la correcta sincronización.',steps:6,tag:'Integración CRM'},
+  truemedia:{title:'Análisis True Media — Audiencias',icon:'📊',color:'#0A1A0A',desc:'Metodología para medir el impacto de audiencias enriquecidas vs estándar cruzando leads Meta + HubSpot por etapa del funnel.',steps:9,tag:'Analítica avanzada'},
+  crm:{title:'Descargas Bases CRM Maresa HubSpot',icon:'💾',color:'#0A0A1A',desc:'Instructivo para descargar bases de datos del CRM Maresa desde HubSpot, segmentadas por etapa del funnel y por marca.',steps:7,tag:'CRM / Extracción'},
+};
+function rGu(){
+  var el=document.getElementById('sgu');
+  var h='<div class="sec-title">Guías de <span>proceso</span></div><div class="sec-sub">Haz clic en cada guía para ver el paso a paso completo.</div><div class="guides-grid">';
+  Object.entries(GUIDES).forEach(function(e){
+    var k=e[0],gd=e[1];
+    var rel=tasks.filter(function(t){return t.guide===k;}).map(function(t){return t.n;});
+    h+='<div class="guide-card" onclick="openGuide(\''+k+'\')"><div class="gc-icon" style="background:'+gd.color+'">'+gd.icon+'</div>'
+      +'<div class="gc-title">'+gd.title+'</div><div class="gc-desc">'+gd.desc+'</div>'
+      +'<div class="gc-steps">'+gd.steps+' pasos documentados</div>'
+      +(rel.length?'<div style="margin-top:8px;font-size:11px;color:#555">Tareas: '+rel.join(' · ')+'</div>':'')
+      +'<span class="gc-tag">'+gd.tag+'</span></div>';
+  });
+  el.innerHTML=h+'</div>';
+}
+
+// ── CREDENTIALS ──
+var showPass={};
+function rCr(q){
+  var el=document.getElementById('scr');
+  var query=(q||'').toLowerCase();
+  var list=query?CREDS.filter(function(c){return c.name.toLowerCase().indexOf(query)!==-1||c.user.toLowerCase().indexOf(query)!==-1||c.notes.toLowerCase().indexOf(query)!==-1;}):CREDS;
+  var h='<div class="sec-title">Credenciales <span>Bitwarden</span></div>'
+    +'<div class="sec-sub">Haz clic en el ojo para revelar · Haz clic en "copiar" para copiar al portapapeles. Guarda este archivo en lugar seguro.</div>'
+    +'<input class="cred-search" placeholder="🔍 Buscar credencial..." oninput="rCr(this.value)" value="'+esc(query)+'" />'
+    +'<div class="cred-grid">';
+  list.forEach(function(c,i){
+    var shown=showPass[i];
+    var passVal=c.pass||'—';
+    h+='<div class="cred-card">'
+      +'<div class="cred-name">'+(c.fav?'<span class="star">★</span>':'<span class="nostar">☆</span>')+' '+esc(c.name)+'</div>';
+    if(c.user){
+      h+='<div class="cred-row"><div class="cred-label">Usuario / IP</div>'
+        +'<div class="cred-val"><span>'+esc(c.user)+'</span>'
+        +'<button class="copy-btn" onclick="copyText(\''+esc(c.user)+'\',this)">copiar</button></div></div>';
+    }
+    if(c.pass){
+      h+='<div class="cred-row"><div class="cred-label">Contraseña</div>'
+        +'<div class="cred-val">'
+        +(shown?'<span style="word-break:break-all">'+esc(passVal)+'</span>':'<span class="cred-hidden">••••••••••••</span>')
+        +'<span style="display:flex;gap:6px">'
+        +'<button class="reveal-btn" onclick="togglePass('+i+')">'+( shown?'ocultar':'revelar')+'</button>'
+        +(shown?'<button class="copy-btn" onclick="copyText(\''+esc(passVal)+'\',this)">copiar</button>':'')
+        +'</span></div></div>';
+    }
+    if(c.notes){h+='<div class="cred-notes">'+esc(c.notes)+'</div>';}
+    h+='</div>';
+  });
+  if(!list.length) h+='<div class="empty" style="grid-column:1/-1">No se encontraron credenciales</div>';
+  el.innerHTML=h+'</div>';
+}
+function togglePass(i){showPass[i]=!showPass[i];rCr(document.querySelector('.cred-search')?document.querySelector('.cred-search').value:'');}
+function copyText(txt,btn){
+  navigator.clipboard.writeText(txt).then(function(){
+    var orig=btn.textContent;btn.textContent='✓ copiado';btn.classList.add('copied');
+    setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1500);
+  });
+}
+
+// ── GUIDE MODALS ──
+var GC={
+  tiktok:function(){return '<h3>Requisitos previos</h3><ul><li>Acceso de administrador a TikTok Business</li><li>Cuenta de HubSpot activa con permisos de CRM</li><li>Formularios de leads activos del mes actual</li><li>Archivo de validación de campos (solicitarlo a <strong>John Guevara</strong>)</li></ul>'
+    +'<h3>Proceso paso a paso</h3>'
+    +'<div class="step-box"><div class="sn">Paso 1</div><p>Inicia sesión en TikTok Business Manager → módulo de <strong>Leads</strong>.</p></div>'
+    +'<div class="step-box"><div class="sn">Paso 2</div><p>Selecciona <strong>Connect to CRM</strong>.</p></div>'
+    +'<div class="step-box"><div class="sn">Paso 3</div><p>Elige <strong>HubSpot</strong> como plataforma destino.</p></div>'
+    +'<div class="step-box"><div class="sn">Paso 4</div><p>Haz clic en el número de formularios y selecciona <strong>únicamente los del mes actual</strong>.</p></div>'
+    +'<div class="warn-box">⚠️ NO reconectes formularios de meses anteriores — genera duplicados.</div>'
+    +'<div class="step-box"><div class="sn">Paso 5</div><p>Espera que carguen los campos. No recargues la página.</p></div>'
+    +'<div class="step-box"><div class="sn">Paso 6</div><p>Mapea los campos según la tabla:</p></div>'
+    +'<table class="map-table"><tr><th>TikTok</th><th>HubSpot</th></tr>'
+    +[['First Name','first name'],['Last Name','last name'],['Contacts Phone','phone'],['Contact Email','email'],['Marca: marca','marca'],['Cédula o RUC','cédula o ruc'],['Ciudad','ciudad'],['Modelo','modelos 2021'],['Tipo de Negocio','tipo de negocio'],['Versiones modelos chery','Versiones modelos chery'],['Contacto Consiento','consiento / acepto términos'],['Dealer.','dealer_']].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')
+    +'</table><h3>Validación</h3><ul><li>Solicitar archivo de validación a <strong>John Guevara</strong></li><li>Marcar casilla de términos y condiciones</li><li>Confirmar al equipo para pruebas</li></ul>'
+    +'<div class="info-box">💡 Si algún campo no hace match → desconectar el form y reconectar configurando bien las variables.</div>';},
+  truemedia:function(){return '<h3>Objetivo</h3><p>Comparar calidad y conversión de leads con <strong>audiencias enriquecidas</strong> vs <strong>estándar</strong>, cruzando Meta con HubSpot por email, etapa por etapa del funnel.</p>'
+    +'<div class="warn-box">⚠️ Requiere acceso a Meta Ads Manager y HubSpot CRM con segmentación por etapas.</div>'
+    +'<h3>Etapas del funnel</h3>'
+    +['Lead Generado|Meta','Lead Contactado|HubSpot - Lead','Agendados|HubSpot - Agendado','Asistidos|HubSpot - Asistidos','Venta Cerrada|HubSpot - Closed Won'].map(function(r,i){var p=r.split('|');return '<div class="funnel-stage"><div class="fs-name">'+(i+1)+'. '+p[0]+'</div><div class="fs-how">'+p[1]+'</div></div>';}).join('')
+    +'<h3>Proceso</h3>'
+    +'<div class="step-box"><div class="sn">Paso 1 — Preparación</div><p>Descarga leads Meta. Clasifica con columna "Tipo_Audiencia" = Enriquecida / Estándar. Descarga HubSpot por cada etapa.</p></div>'
+    +'<div class="step-box"><div class="sn">Paso 2 — Cruce por email</div><p>Tabla maestra con todos los leads Meta. BUSCARV o LEFT JOIN con HubSpot. Agrega columna "Match_CRM" = Sí/No.</p></div>'
+    +'<div class="step-box"><div class="sn">Paso 3 — Segmentación</div><p>Filtra en dos grupos. Calcula leads por etapa y genera tabla pivot.</p></div>'
+    +'<h3>Métricas clave</h3>'
+    +'<table class="map-table"><tr><th>Métrica</th><th>Fórmula</th></tr>'
+    +[['Lead-to-CRM Rate','Leads HubSpot / Leads Meta × 100'],['Conversion Rate','Ventas / Leads totales × 100'],['Lift de audiencia','Conv. Enriquecida / Conv. Estándar'],['CPL Efectivo','Inversión / Leads válidos en CRM']].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')
+    +'</table><div class="info-box">💡 Lift &gt; 1.0 = audiencias enriquecidas superan a las estándar. Mínimo 300 leads por grupo.</div>'
+    +'<h3>Estructura Excel final</h3><ul><li><strong>Raw_Meta:</strong> Base de leads sin modificar</li><li><strong>Raw_HubSpot:</strong> Por etapa del funnel</li><li><strong>Tabla_Maestra:</strong> Cruce con match por etapa</li><li><strong>Pivot_Funnel:</strong> Conversión por tipo de audiencia</li><li><strong>PPT:</strong> Resumen ejecutivo</li></ul>';},
+  crm:function(){return '<h3>Objetivo</h3><p>Descargar bases del CRM Maresa desde HubSpot, segmentadas por etapa del funnel y por marca.</p>'
+    +'<h3>Acceso</h3>'
+    +'<div class="step-box"><div class="sn">Paso 1</div><p>Ingresar a HubSpot con credenciales corporativas.</p></div>'
+    +'<div class="step-box"><div class="sn">Paso 2</div><p>Ir a <strong>Negocios</strong> → pestañas por etapa del funnel.</p></div>'
+    +'<h3>Pipelines por marca</h3><ul><li>Mazda</li><li>Chery</li><li>Dongfeng</li><li>FCA (Fiat, Jeep, Ram)</li></ul>'
+    +'<h3>Filtros por etapa</h3>'
+    +'<table class="map-table"><tr><th>Etapa</th><th>Variable de fecha</th></tr>'
+    +[['Leads Generados','Date entered Lead Generado [marca]'],['Leads Agendados','Date entered Cita Agendada [marca]'],['Leads Asistidos','Date entered Cita Agendada/TestDrive [marca]'],['Ventas','Fecha de Venta']].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')
+    +'</table>'
+    +'<div class="warn-box" style="font-size:13px;font-weight:600">Leads Contactados = Leads Generados − Leads Perdidos</div>'
+    +'<p style="margin-top:10px">Para Leads Perdidos: en base de Leads Generados → filtro "Etapa del Negocio" = <strong>Leads Perdidos</strong>.</p>'
+    +'<h3>Variables adicionales útiles</h3><ul><li><strong>Dealer:</strong> concesionarios</li><li><strong>Modelos:</strong> modelos por marca</li><li><strong>Motivos perdidos:</strong> por qué se perdieron</li><li><strong>Fuente original:</strong> canal de llegada</li><li><strong>Import:</strong> leads cargados manualmente (posiblemente de Meta)</li></ul>'
+    +'<h3>Checklist</h3>'
+    +['Ingresar a HubSpot → Negocios','Seleccionar pestaña de la etapa','Aplicar filtro de pipeline (marca)','Aplicar filtro de fecha de la etapa','Descargar en formato .xlsx','Repetir para cada etapa y marca','Calcular Leads Contactados'].map(function(s){return '<div class="ci-item"><div class="ci-chk" onclick="this.classList.toggle(\'chk\')"></div><div class="ci-txt">'+s+'</div></div>';}).join('');},
+};
+
+function openGuide(k){
+  var gd=GUIDES[k];
+  document.getElementById('gm-box').innerHTML='<div class="gm-head"><h2>'+gd.icon+' '+gd.title+'</h2><button class="gm-close" onclick="closeGuide()">×</button></div><div class="gm-body">'+GC[k]()+'</div>';
+  document.getElementById('gm').classList.add('on');
+}
+function closeGuide(){document.getElementById('gm').classList.remove('on');}
+document.getElementById('gm').addEventListener('click',function(e){if(e.target===this)closeGuide();});
+
+// ── ADD TASK ──
+function showAdd(){
+  var co=CLI.map(function(c){return '<option>'+c+'</option>';}).join('');
+  var po=PROC.map(function(p){return '<option>'+p+'</option>';}).join('');
+  var ppo=PR.map(function(p){return '<option>'+p+'</option>';}).join('');
+  var fo=FREQ.map(function(f){return '<option>'+f+'</option>';}).join('');
+  var go='<option value="">Sin guía</option><option value="tiktok">TikTok → HubSpot</option><option value="truemedia">True Media</option><option value="crm">CRM Maresa</option>';
+  document.getElementById('modal-box').innerHTML='<h3>+ Nueva tarea</h3>'
+    +'<div class="fd"><label>Tarea</label><input id="mn" placeholder="Descripción..." /></div>'
+    +'<div class="fd"><label>Cliente</label><select id="mc">'+co+'</select></div>'
+    +'<div class="fd"><label>Proceso</label><select id="mpr">'+po+'</select></div>'
+    +'<div class="fd"><label>Prioridad</label><select id="mp">'+ppo+'</select></div>'
+    +'<div class="fd"><label>Frecuencia</label><select id="mf">'+fo+'</select></div>'
+    +'<div class="fd"><label>Fecha inicio</label><input type="date" id="mdi" /></div>'
+    +'<div class="fd"><label>Fecha fin</label><input type="date" id="mdf" /></div>'
+    +'<div class="fd"><label>Guía relacionada</label><select id="mg">'+go+'</select></div>'
+    +'<div class="fd"><label>Notas</label><textarea id="mnt" placeholder="Notas..."></textarea></div>'
+    +'<div class="ma"><button class="bcn" onclick="closeAdd()">Cancelar</button><button class="bsv" onclick="saveAdd()">Agregar</button></div>';
+  document.getElementById('ov').classList.add('on');
+}
+function closeAdd(){document.getElementById('ov').classList.remove('on');}
+document.getElementById('ov').addEventListener('click',function(e){if(e.target===this)closeAdd();});
+function saveAdd(){tasks.push({id:nid++,n:sv('mn')||'Nueva tarea',cli:sv('mc'),proc:sv('mpr'),st:'Pendiente',pr:sv('mp')||'media',o:'Por definir',freq:sv('mf')||'puntual',d_i:sv('mdi'),d_f:sv('mdf'),nt:sv('mnt'),guide:sv('mg')});closeAdd();render();}
+
+// ── INIT ──
+document.getElementById('hdr-date').textContent=new Date().toLocaleDateString('es-EC',{day:'2-digit',month:'short',year:'numeric'});
+render();
+</script>
+</body>
+</html>
